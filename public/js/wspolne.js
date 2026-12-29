@@ -22,8 +22,9 @@
     return w;
   }
   const pakiet = (p, akcja) => `<article class="pakiet" style="--k:${p.kolor}">
-    <div class="stos" aria-hidden="true"><div class="kartka"></div><div class="kartka"></div>
-      <div class="kartka"><b>Zadanie 1. (${esc(p.pkt)})</b>${esc(p.zadanie)}</div></div>
+    <div class="stos" aria-hidden="true">${p.strony && p.strony.length
+      ? p.strony.map((s, i) => `<img class="kartka kartka-img" src="${esc(s)}" alt="${i === p.strony.length - 1 ? "Strona tytułowa" : "Podgląd arkusza"}: ${esc(p.nazwa)}" width="560" height="792">`).join("")
+      : `<div class="kartka"></div><div class="kartka"></div><div class="kartka"><b>Zadanie 1. (${esc(p.pkt)})</b>${esc(p.zadanie)}</div>`}</div>
     <h3>${esc(p.nazwa)}</h3><p>${esc(p.opis)}</p>
     <div class="cena"><strong>${zl(p.cena)}</strong>${akcja(p)}</div></article>`;
 
@@ -43,7 +44,7 @@
     ${k.zdjecie ? `<img class="foto" src="${esc(k.zdjecie)}" alt="${esc(k.imie)}">` : `<svg class="foto" viewBox="0 0 200 260" role="img" aria-label="Miejsce na zdjęcie"><path d="M8 260c0-66 38-100 92-100s92 34 92 100z" fill="#14211e"/><path d="M76 130h48v44c-12 16-36 16-48 0z" fill="#ffd9c9"/><ellipse cx="100" cy="98" rx="42" ry="50" fill="#ffe6da"/><path d="M56 96c-6-52 24-70 50-66 30 2 44 28 38 66-6-22-16-32-30-36-18 10-44 8-58 36z" fill="#14211e"/></svg>`}
     <div><h3>${esc(k.imie)}</h3><p><b>${esc(k.rola)}</b></p>
     ${k.wynik ? `<p class="punkty"><strong>${esc(k.wynik)}</strong><span>${esc(k.wynikOpis)}</span></p>` : ""}<p>${esc(k.opis)}</p>
-    <ul class="fakty">${k.fakty.map(f => `<li>${esc(f)}</li>`).join("")}</ul>${k.cena ? `<p><b>${esc(k.cena)}</b></p>` : ""}
+    <ul class="fakty">${k.fakty.map(f => `<li>${esc(f)}</li>`).join("")}</ul>${k.cena ? `<p class="osoba-cena">${esc(k.cena)}</p>` : ""}
     <div class="rzad"><a class="btn" href="zapisy.html?kto=${k.id}">Umów lekcję</a>${k.pdf ? `<a class="btn pusty" href="${esc(k.pdf)}" target="_blank" rel="noopener">Więcej o mnie (PDF)</a>` : ""}</div></div></article>`;
 
   window.PPP = { D, esc, zl, czytaj, zapisz, iso, data, dzien, wolne, najblizsze, pakiet, probny, osoba };
@@ -195,10 +196,49 @@
     dok.append(przelacznik);
   }
 
+  // Natychmiastowe przejście do sekcji Korepetytorzy bez przewijania i bez animacji intro
+  const normPath = p => p.replace(/\/index\.html$/, "/") || "/";
+  function skoczDoKorepetytorow(zaktualizujHash) {
+    const cel = el("korepetytorzy");
+    if (!cel) return false;
+    cel.querySelectorAll(".ujawnij").forEach(n => {
+      n.style.transition = "none";
+      n.classList.add("widoczny");
+    });
+    const html = document.documentElement;
+    const pop = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    cel.scrollIntoView({ behavior: "instant", block: "start" });
+    if (zaktualizujHash && location.hash !== "#korepetytorzy") {
+      history.pushState(null, "", "#korepetytorzy");
+    }
+    window.dispatchEvent(new CustomEvent("ppp:skok"));
+    requestAnimationFrame(() => { html.style.scrollBehavior = pop; });
+    return true;
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href]");
+    if (!a || !el("korepetytorzy")) return;
+    let u;
+    try { u = new URL(a.href, location.href); } catch { return; }
+    if (u.origin === location.origin && normPath(u.pathname) === normPath(location.pathname) && u.hash === "#korepetytorzy") {
+      e.preventDefault();
+      skoczDoKorepetytorow(true);
+    }
+  });
+  if (location.hash === "#korepetytorzy" && el("korepetytorzy")) {
+    skoczDoKorepetytorow(false);
+  }
+  addEventListener("hashchange", () => {
+    if (location.hash === "#korepetytorzy") skoczDoKorepetytorow(false);
+  });
+
   // Subtelne animacje pojawiania się kart i liczb przy przewijaniu
   const animowane = document.querySelectorAll(".pakiet, .probny, .osoba, .liczby > div, .drogi li, .terminy a");
   if (animowane.length && "IntersectionObserver" in window) {
+    const wKorepetytorach = location.hash === "#korepetytorzy";
     animowane.forEach((node, idx) => {
+      if (wKorepetytorach && node.closest("#korepetytorzy")) return;
       node.classList.add("ujawnij");
       node.style.setProperty("--opoz", ((idx % 4) * 65) + "ms");
     });
@@ -209,7 +249,7 @@
         rev.unobserve(entry.target);
       });
     }, { threshold: .12, rootMargin: "0px 0px -30px 0px" });
-    animowane.forEach(node => rev.observe(node));
+    animowane.forEach(node => { if (node.classList.contains("ujawnij")) rev.observe(node); });
   }
 
   // Animacja liczenia liczb w sekcji "Matura rozszerzona w liczbach"

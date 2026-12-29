@@ -227,6 +227,7 @@
     const r = intro.getBoundingClientRect();
     const span = Math.max(1, r.height - innerHeight);
     cel = cl(-r.top / span);
+    widac = r.bottom > 0 && r.top < innerHeight;
     top.classList.toggle("pelny", r.bottom < 70);
   };
   function klatka(ts) {
@@ -237,6 +238,7 @@
   }
   const rusz = () => { if (!chodzi && widac) { chodzi = true; requestAnimationFrame(klatka); } };
   const io = new IntersectionObserver(e => { widac = e[0].isIntersecting; rusz(); }); io.observe(intro);
+  addEventListener("ppp:skok", () => { licz(); p = cel; rysuj(p, performance.now() / 1000); });
   addEventListener("scroll", () => { licz(); rusz(); if (!widac) { p = cel; rysuj(p, performance.now() / 1000); } }, { passive: true });
   new ResizeObserver(() => { uklad(); licz(); rysuj(p, performance.now() / 1000); rusz(); }).observe(cv);
   uklad(); licz(); p = cel; rysuj(p, performance.now() / 1000); rusz();

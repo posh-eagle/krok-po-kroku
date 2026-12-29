@@ -3,7 +3,7 @@
    Po zapisaniu pliku wystarczy odświeżyć stronę.
    ===================================================================== */
 window.DANE = {
-  kontakt: "kontakt@twojadomena.pl",          // DO UZUPEŁNIENIA
+  kontakt: "kontakt@punktpopunkcie.pl",
 
   // Puste pole ("") po prostu nie pokaże się na stronie.
   korepetytorzy: [
@@ -21,7 +21,7 @@ window.DANE = {
       cena: "",                                // np. "100 zł za 60 min"
       zdjecie: "img/ireneusz.webp",
       pdf: "",                                 // np. "img/matematyka.pdf"
-      cal: "",                                 // link do lekcji z Cal.com, np. "https://cal.com/nazwa/lekcja"
+      cal: "https://cal.com/ireneusz-butryn-pkcvhb", // link do lekcji z Cal.com, np. "https://cal.com/nazwa/lekcja"
       // PRZYKŁADOWE godziny (używane tylko, gdy pole cal jest puste); dni tygodnia: 1 = poniedziałek ... 7 = niedziela
       godziny: { 1: ["16:00","17:15","18:30"], 3: ["16:00","17:15"], 5: ["15:00","16:15","17:30"] }
     },
@@ -36,7 +36,7 @@ window.DANE = {
         "Matura rozszerzona i pomoc na bieżąco",
         "Google Meet i wspólna tablica, po polsku lub po angielsku"
       ],
-      cena: "",
+      cena: "80 zł/h",
       cal: "https://cal.com/hubert-sidorowicz-gfqjwa/korepetycje-z-fizyki",                                 // link do lekcji z Cal.com, np. "https://cal.com/nazwa/lekcja"
       zdjecie: "img/hubert.webp",
       pdf: "",                                 // np. "img/hubert.pdf"
@@ -51,44 +51,35 @@ window.DANE = {
   wyprzedzenieGodzin: 24,      // najpóźniej tyle godzin przed lekcją można ją zarezerwować
   ileTygodni: 10,              // na ile tygodni do przodu widać kalendarz
 
-  // Darmowe arkusze pokazowe i próbne. Pliki leżą w folderze pdf, podglądy stron w folderze img.
+  // Darmowe arkusze pokazowe. Pliki leżą w folderze pdf, podglądy stron w folderze img.
   probne: [
-    { id: "mat-pokazowy", przedmiot: "matematyka", nazwa: "Matematyka rozszerzona — Arkusz pokazowy", kolor: "var(--niebieski)",
+    { id: "mat-pokazowy", przedmiot: "matematyka", nazwa: "Matematyka rozszerzona - Arkusz pokazowy", kolor: "var(--niebieski)",
       etykieta: "Arkusz pokazowy · 16 stron · 50 pkt",
       opis: "12 zadań otwartych, 50 punktów, 180 minut (Formuła 2023). Pełne rozwiązania i zasady oceniania (10 stron) w osobnym pliku.",
       strony: ["img/probny-matematyka-1.webp", "img/probny-matematyka-2.webp", "img/probny-matematyka-3.webp"],
       pliki: [{ napis: "Pobierz arkusz", podglad: "Podgląd PDF", plik: "pdf/matematyka-arkusz-pokazowy.pdf" },
               { napis: "Zasady oceniania", podglad: "Podgląd rozwiązań", plik: "pdf/matematyka-arkusz-pokazowy-zasady-oceniania.pdf" }] },
-    { id: "fiz-pokazowy", przedmiot: "fizyka", nazwa: "Fizyka rozszerzona — Arkusz pokazowy", kolor: "var(--lila)",
+    { id: "fiz-pokazowy", przedmiot: "fizyka", nazwa: "Fizyka rozszerzona - Arkusz pokazowy", kolor: "var(--lila)",
       etykieta: "Arkusz pokazowy · 20 stron · 60 pkt",
       opis: "11 zadań, 60 punktów, 180 minut (Formuła 2023). Pełne rozwiązania i zasady oceniania (12 stron) w osobnym pliku.",
       strony: ["img/probny-fizyka-1.webp", "img/probny-fizyka-2.webp", "img/probny-fizyka-3.webp"],
       pliki: [{ napis: "Pobierz arkusz", podglad: "Podgląd PDF", plik: "pdf/fizyka-arkusz-pokazowy.pdf" },
-              { napis: "Zasady oceniania", podglad: "Podgląd rozwiązań", plik: "pdf/fizyka-arkusz-pokazowy-zasady-oceniania.pdf" }] },
-    { id: "mat-probny", przedmiot: "matematyka", nazwa: "Matematyka rozszerzona — Arkusz 1 (próbny)", kolor: "var(--niebieski)",
-      etykieta: "Arkusz 1 · 16 stron · 50 pkt",
-      opis: "12 zadań otwartych, 50 punktów, 180 minut (Formuła 2023). Gotowy do druku arkusz próbny wraz z zasadami oceniania (10 stron).",
-      strony: ["img/probny-matematyka-1.webp", "img/probny-matematyka-2.webp", "img/probny-matematyka-3.webp"],
-      pliki: [{ napis: "Pobierz arkusz", podglad: "Podgląd PDF", plik: "pdf/matematyka-arkusz-probny.pdf" },
-              { napis: "Zasady oceniania", podglad: "Podgląd rozwiązań", plik: "pdf/matematyka-arkusz-probny-zasady-oceniania.pdf" }] },
-    { id: "fiz-probny", przedmiot: "fizyka", nazwa: "Fizyka rozszerzona — Arkusz 1 (próbny)", kolor: "var(--lila)",
-      etykieta: "Arkusz 1 · 20 stron · 60 pkt",
-      opis: "11 zadań, 60 punktów, 180 minut (Formuła 2023). Gotowy do druku arkusz próbny wraz z zasadami oceniania (12 stron).",
-      strony: ["img/probny-fizyka-1.webp", "img/probny-fizyka-2.webp", "img/probny-fizyka-3.webp"],
-      pliki: [{ napis: "Pobierz arkusz", podglad: "Podgląd PDF", plik: "pdf/fizyka-arkusz-probny.pdf" },
-              { napis: "Zasady oceniania", podglad: "Podgląd rozwiązań", plik: "pdf/fizyka-arkusz-probny-zasady-oceniania.pdf" }] }
+              { napis: "Zasady oceniania", podglad: "Podgląd rozwiązań", plik: "pdf/fizyka-arkusz-pokazowy-zasady-oceniania.pdf" }] }
   ],
 
   // Nazwy i zawartość są PRZYKŁADOWE. Ceny wpisuj z kropką: 29.99
   pakiety: [
     { id: "mat", nazwa: "Matematyka rozszerzona", kolor: "var(--niebieski)", cena: 29.99,
       opis: "5 autorskich arkuszy po 50 punktów, z pełnymi rozwiązaniami i zasadami oceniania.",
+      strony: ["img/probny-matematyka-2.webp", "img/probny-matematyka-3.webp", "img/probny-matematyka-1.webp"],
       zadanie: "Wyznacz wszystkie wartości parametru m, dla których równanie x² − 2mx + m + 2 = 0 ma dwa różne dodatnie pierwiastki rzeczywiste.", pkt: "0–4" },
     { id: "fiz", nazwa: "Fizyka rozszerzona", kolor: "var(--lila)", cena: 29.99,
       opis: "5 autorskich arkuszy po 60 punktów, z pełnymi rozwiązaniami i zasadami oceniania.",
+      strony: ["img/sklep-fizyka-2.webp", "img/probny-fizyka-2.webp", "img/sklep-fizyka-1.webp"],
       zadanie: "Klocek o masie 2 kg zsuwa się bez prędkości początkowej z równi o kącie nachylenia 30°. Współczynnik tarcia wynosi 0,2. Oblicz wartość przyspieszenia klocka.", pkt: "0–3" },
     { id: "komplet", nazwa: "Komplet: matematyka i fizyka", kolor: "var(--pomarancz)", cena: 49.99,
       opis: "Wszystkie 10 arkuszy w jednym pakiecie, taniej niż osobno.",
+      strony: ["img/sklep-fizyka-1.webp", "img/sklep-fizyka-2.webp", "img/probny-matematyka-1.webp"],
       zadanie: "Metalowy pręt o długości 0,5 m przesuwa się z prędkością 4 m/s prostopadle do linii pola o indukcji 0,3 T. Oblicz siłę elektromotoryczną indukowaną w pręcie.", pkt: "0–1" }
   ],
 

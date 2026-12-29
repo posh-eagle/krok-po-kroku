@@ -46,7 +46,7 @@
 
   function rysuj() {
     pokazCal();
-    el("wybor").innerHTML = D.korepetytorzy.map(k => `<button type="button" data-k="${k.id}" style="--k:${k.kolor}" aria-pressed="${k === kto}"><b>${esc(k.przedmiot)}</b>${esc(k.imie)}</button>`).join("");
+    el("wybor").innerHTML = D.korepetytorzy.map(k => `<button type="button" data-k="${k.id}" style="--k:${k.kolor}" aria-pressed="${k === kto}"><b>${esc(k.przedmiot)}</b>${esc(k.imie)}${k.cena ? ` · ${esc(k.cena)}` : ""}</button>`).join("");
     el("mies").textContent = mies.toLocaleDateString("pl-PL", { month: "long", year: "numeric" });
     el("wstecz").disabled = mies <= new Date(dzis.getFullYear(), dzis.getMonth(), 1);
     el("dalej").disabled = new Date(mies.getFullYear(), mies.getMonth() + 1, 1) > ost;

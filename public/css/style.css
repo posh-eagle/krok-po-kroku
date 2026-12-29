@@ -134,12 +134,19 @@ ul{margin:0;padding:0;list-style:none}
 /* pakiety: kartki papieru */
 .pakiety{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(24px,3vw,44px)}
 .pakiet{display:flex;flex-direction:column;gap:14px}
-.stos{position:relative;height:310px;background:var(--k);border-radius:20px;overflow:hidden}
+.stos{position:relative;height:320px;background:var(--k);border-radius:20px;overflow:hidden}
 .kartka{position:absolute;left:16%;top:44px;width:68%;height:360px;background:var(--papier);padding:22px 20px;font-size:14px;line-height:1.45;box-shadow:0 1px 0 #0002;transition:transform .55s var(--ease);transform-origin:50% 100%}
 .kartka:nth-child(1){transform:rotate(-7deg)}.kartka:nth-child(2){transform:rotate(4deg)}
 .pakiet:hover .kartka:nth-child(1){transform:rotate(-13deg) translateX(-14px)}
 .pakiet:hover .kartka:nth-child(2){transform:rotate(9deg) translateX(12px)}
 .pakiet:hover .kartka:nth-child(3){transform:translateY(-14px)}
+.kartka-img{left:20%;top:24px;width:60%;height:auto;aspect-ratio:560/792;padding:0;object-fit:cover;display:block;border-radius:4px;box-shadow:0 0 0 1px #14211e26,0 12px 26px -10px #14211e48}
+.kartka-img:nth-child(1){z-index:1;transform:rotate(-10deg) translate(-18%,10px)}
+.kartka-img:nth-child(2){z-index:2;transform:rotate(9deg) translate(18%,10px)}
+.kartka-img:nth-child(3){z-index:3;transform:none}
+.pakiet:hover .kartka-img:nth-child(1){transform:rotate(-15deg) translate(-24%,6px)}
+.pakiet:hover .kartka-img:nth-child(2){transform:rotate(14deg) translate(24%,6px)}
+.pakiet:hover .kartka-img:nth-child(3){transform:translateY(-10px)}
 .kartka b{display:block;margin-bottom:6px}
 .cena{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px}
 .cena strong{font:800 34px/1 Gabarito,sans-serif}
@@ -163,6 +170,7 @@ ul{margin:0;padding:0;list-style:none}
 .punkty{display:flex;align-items:center;gap:14px;line-height:1.25;font-size:16px}.punkty span{max-width:10em}
 .punkty strong{flex:none;font:800 clamp(52px,4.4vw,64px)/1 Gabarito,sans-serif;letter-spacing:-.035em}
 .fakty{display:grid;gap:6px;font-size:16px;line-height:1.4}.fakty li{padding-left:20px;position:relative}.fakty li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;border-radius:50%;background:var(--atrament)}
+.osoba-cena{font:800 26px/1.1 Gabarito,sans-serif;margin-top:4px}
 @media(max-width:520px){.osoba{grid-template-columns:1fr;gap:18px;padding:20px}.osoba .foto{width:62%}}
 
 .terminy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}

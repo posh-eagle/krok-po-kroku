@@ -1,0 +1,6 @@
+{
+  "name": "Punkt po punkcie",
+  "description": "Korepetycje online z matematyki i fizyki oraz autorskie arkusze do matury rozszerzonej.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

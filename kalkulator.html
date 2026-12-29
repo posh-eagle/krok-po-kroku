@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalkulator: ile punktów do celu? Punkt po punkcie</title>
+<meta name="description" content="Sprawdź, ilu punktów z matury brakuje Ci do wymarzonego kierunku na 20 największych uczelniach w Polsce.">
+<meta name="theme-color" content="#ffe6ea">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Gabarito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="menu-otwarte">
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="top"><a class="marka" href="index.html" aria-label="Punkt po punkcie, strona główna"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="4" fill="#0b8a6f"/><path d="M12 9h28v10h-4c-1-3-2-4-5-4H22l10 11-11 11h11c3 0 4-1 5-5h4l-1 11H12v-4l12-13L12 13z" fill="#14211e"/></svg><span>Punkt po punkcie</span></a><a class="btn" href="zapisy.html">Zapisz się</a></header>
+<nav class="dok duzy" aria-label="Główne menu"><a href="matematyka.html" style="--k:var(--niebieski)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="6" r="2.6"/><path d="M14 2v1M12.8 8.4 6 25M15.2 8.4 22 25M8.6 18.5c3.4 2.4 7.4 2.4 10.8 0"/></svg><span class="d">Matematyka</span><span class="m">Matma</span></a><a href="fizyka.html" style="--k:var(--lila)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="1.8" fill="currentColor"/><ellipse cx="14" cy="14" rx="12" ry="4.8"/><ellipse cx="14" cy="14" rx="12" ry="4.8" transform="rotate(60 14 14)"/><ellipse cx="14" cy="14" rx="12" ry="4.8" transform="rotate(120 14 14)"/></svg><span class="d">Fizyka</span><span class="m">Fizyka</span></a><a href="arkusze.html" style="--k:var(--pomarancz)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11l5 5v17H6zM17 3v5h5M10 13h8M10 17h8M10 21h5"/></svg><span class="d">Arkusze</span><span class="m">Arkusze</span></a><a href="index.html#korepetytorzy" style="--k:var(--morski)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="9" r="4"/><path d="M3 24c0-6 3-8.500 7-8.500s7 2.500 7 8.500M18 5.300a4 4 0 0 1 0 7.400M20 15.800c3 .8 5 3.200 5 8.200"/></svg><span class="d">Korepetytorzy</span><span class="m">O nas</span></a><a href="kalkulator.html" style="--k:var(--mieta)" aria-current=page><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="18" height="22" rx="3"/><path d="M9 8h10v3H9zM9.500 16h.01M14 16h.01M18.500 16h.01M9.500 20.500h.01M14 20.500h.01M18.500 20.500h.01"/></svg><span class="d">Kalkulator</span><span class="m">Kalkulator</span></a></nav>
+
+<main id="tresc">
+<section class="pas kalk"><div class="srodek">
+<div class="kgora"><div><h1>Ile punktów do celu?</h1>
+<div class="kcel"><select id="k-uczelnia" aria-label="Uczelnia"></select><select id="k-kierunek" aria-label="Kierunek"></select></div>
+<div class="kwyn" aria-live="polite"><strong id="k-duzy"></strong><p id="k-maly"></p></div></div>
+<svg class="kmost" id="k-most" viewBox="0 20 660 330" preserveAspectRatio="xMidYMax meet" role="img"><circle cx="455" cy="150" r="72" fill="#f9ac6c"/><path d="M-30 300q70-34 140-10t140-4 140 8 140-10 170 4v60H-30z" fill="#6cbf95"/><path d="M-30 312H700v40H-30z" fill="#7f9ae4"/><path d="M60 330h70M190 341h110M350 328h80M470 341h120" stroke="#dbe5ff" stroke-width="4" stroke-linecap="round"/>
+<path d="M26 270h28v64H26zM586 270h28v64h-28z" fill="#182f80"/><path id="m-reszta" fill="none" stroke="#2342a8" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/><path id="m-wieszaki" fill="none" stroke="#2342a8" stroke-width="3"/><rect id="m-jezdnia" x="-20" y="266" height="14" fill="#2342a8"/><path id="m-luk" fill="none" stroke="#2342a8" stroke-width="12" stroke-linecap="round"/><circle id="m-punkt" r="17" fill="#14211e"/><text id="m-ty" x="14" y="50"></text><text id="m-cel" x="646" y="50" text-anchor="end"></text></svg></div>
+<div class="ksuw">
+<div><div><label for="k-m">Matematyka</label><span id="k-m-ile"></span><b id="k-m-proc"></b></div><div class="kro"><div id="k-m-kropki" aria-hidden="true"></div><input type="range" id="k-m" min="0" max="50" step="1"></div></div>
+<div><div><label for="k-f">Fizyka</label><span id="k-f-ile"></span><b id="k-f-proc"></b></div><div class="kro"><div id="k-f-kropki" aria-hidden="true"></div><input type="range" id="k-f" min="0" max="60" step="1"></div></div>
+<div class="kleg"><span><i style="background:var(--atrament)"></i>punkty, które masz</span><span><i style="background:#e8590c"></i>punkty, których brakuje</span><span>Przeciągnij po kropkach. Jedna to jeden punkt z arkusza rozszerzonego.</span></div></div>
+<details class="kreszta"><summary>Dolicz pozostałe przedmioty</summary><p class="maly" style="margin-bottom:10px">Wpisane wyniki są przykładowe. Podaj swoje, w procentach. Jeśli czegoś nie zdajesz, zostaw puste.</p><div class="kpola">
+<label for="k-matP">Matematyka podstawowa<input id="k-matP" type="number" inputmode="numeric" min="0" max="100" placeholder="0%"></label><label for="k-pol">Polski, lepszy poziom<input id="k-pol" type="number" inputmode="numeric" min="0" max="100" placeholder="0%"></label><label for="k-angP">Język obcy podstawowy<input id="k-angP" type="number" inputmode="numeric" min="0" max="100" placeholder="0%"></label><label for="k-angR">Język obcy rozszerzony<input id="k-angR" type="number" inputmode="numeric" min="0" max="100" placeholder="0%"></label><label for="k-inf">Informatyka<input id="k-inf" type="number" inputmode="numeric" min="0" max="100" placeholder="0%"></label><label for="k-chem">Chemia<input id="k-chem" type="number" inputmode="numeric" min="0" max="100" placeholder="0%"></label><label for="k-bio">Biologia<input id="k-bio" type="number" inputmode="numeric" min="0" max="100" placeholder="0%"></label></div></details>
+</div></section>
+<section class="pas" style="background:var(--papier)"><div class="srodek"><div class="knag"><h2 id="k-nad" style="max-width:15em"></h2><div class="kfiltry"><input id="k-szukaj" type="search" placeholder="Szukaj kierunku lub uczelni…" aria-label="Szukaj kierunku lub uczelni"><select id="k-filtr" aria-label="Pokaż uczelnię"></select></div></div><ul class="klista" id="k-lista"></ul></div></section>
+<section class="pas"><div class="srodek kjak"><div><h2>Jak to liczymy</h2><h3 id="k-opis-u"></h3><p id="k-opis"></p><p><a id="k-wzor" target="_blank" rel="noopener">Zasady rekrutacji 2027/2028</a><br><a id="k-progi" target="_blank" rel="noopener">Progi z rekrutacji 2026/2027</a></p><p class="maly">Porównujemy Twój wynik z progiem z pierwszej tury w lipcu 2026. W 2027 roku próg może być wyższy albo niższy, a w kolejnych turach też się zmienia, więc to wskazówka, nie gwarancja przyjęcia.</p></div>
+<div class="wynik" style="background:var(--mieta)"><h3 style="font-size:32px">Zdobądź brakujące punkty z nami</h3><p>Powiedz, jaki masz cel. Zaczniemy od zadań, które dadzą Ci najwięcej.</p><div class="rzad"><a class="btn" href="zapisy.html">Umów lekcję</a><a class="btn pusty" href="arkusze.html">Zobacz arkusze</a></div></div></div></section>
+</main>
+<footer class="pas"><div class="srodek">
+<div style="display:grid;gap:18px"><a class="marka" href="index.html"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="4" fill="#0b8a6f"/><path d="M12 9h28v10h-4c-1-3-2-4-5-4H22l10 11-11 11h11c3 0 4-1 5-5h4l-1 11H12v-4l12-13L12 13z" fill="#14211e"/></svg><span>Punkt po punkcie</span></a><p>Korepetycje online i arkusze do matury rozszerzonej z matematyki i fizyki.</p><p><a data-mail href="#">e-mail</a></p></div>
+<nav aria-label="Menu w stopce"><a href="matematyka.html">Matematyka</a><a href="fizyka.html">Fizyka</a><a href="arkusze.html">Arkusze</a></nav>
+<nav aria-label="Menu w stopce, dalej"><a href="index.html#korepetytorzy">Korepetytorzy</a><a href="zapisy.html">Zapisy na zajęcia</a><a href="index.html#zadanie">Zadanie dnia</a><a href="kalkulator.html">Kalkulator wyniku</a></nav>
+</div></footer>
+<script src="js/dane.js"></script><script src="js/wspolne.js"></script><script src="js/kierunki.js"></script><script src="js/kalkulator.js"></script>
+</body>
+</html>

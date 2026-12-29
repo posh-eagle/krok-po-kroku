@@ -1,0 +1,24 @@
+﻿PUNKT PO PUNKCIE - jak uruchomić stronę
+=======================================
+
+1. Rozpakuj cały folder.
+2. Windows: kliknij dwukrotnie start.bat (wymaga Pythona).
+   Mac / Linux: w terminalu, w tym folderze, wpisz:  sh start.sh
+   Potem otwórz http://localhost:8000
+   Bez Pythona: otwórz po prostu plik index.html w przeglądarce.
+
+GDZIE CO ZMIENIĆ
+- js/dane.js       korepetytorzy, wolne godziny, dni wolne, pakiety, ceny, zadania dnia, e-mail
+- css/style.css    kolory i czcionki (początek pliku)
+- *.html           teksty na stronach
+- js/intro.js      animacja na stronie głównej
+
+ZANIM STRONA TRAFI DO INTERNETU
+- Rezerwacje zapisują się tylko w przeglądarce ucznia. Potrzebny jest serwer lub gotowa
+  usługa kalendarza. Miejsce podłączenia oznaczono w js/zapisy.js ("TU PODŁĄCZ SERWER").
+- Płatności nie działają. Miejsce podłączenia oznaczono w js/sklep.js ("TU PODŁĄCZ PŁATNOŚĆ").
+  Nie wrzucaj płatnych arkuszy PDF do folderu strony, bo każdy mógłby je pobrać za darmo.
+- Dodaj regulamin sprzedaży i politykę prywatności.
+- Uzupełnij dane oznaczone w js/dane.js jako DO UZUPEŁNIENIA i usuń dopiski o przykładowych cenach.
+
+Czcionki Gabarito i Figtree są na licencji SIL OFL (pliki w folderze fonts).

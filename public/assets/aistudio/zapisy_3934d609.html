@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zapisy na zajęcia: Punkt po punkcie</title>
+<meta name="description" content="Wybierz przedmiot, dzień i godzinę korepetycji online.">
+<meta name="theme-color" content="#ffe6ea">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header class="top pelny"><a class="marka" href="index.html" aria-label="Punkt po punkcie, strona główna"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="4" fill="#0b8a6f"/><path d="M12 9h28v10h-4c-1-3-2-4-5-4H22l10 11-11 11h11c3 0 4-1 5-5h4l-1 11H12v-4l12-13L12 13z" fill="#14211e"/></svg><span>Punkt po punkcie</span></a><a class="btn" href="zapisy.html">Zapisz się</a></header>
+<nav class="dok" aria-label="Główne menu"><a href="matematyka.html" style="--k:var(--niebieski)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="6" r="2.6"/><path d="M14 2v1M12.8 8.4 6 25M15.2 8.4 22 25M8.6 18.5c3.4 2.4 7.4 2.4 10.8 0"/></svg><span class="d">Matematyka</span><span class="m">Matma</span></a><a href="fizyka.html" style="--k:var(--lila)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="1.8" fill="currentColor"/><ellipse cx="14" cy="14" rx="12" ry="4.8"/><ellipse cx="14" cy="14" rx="12" ry="4.8" transform="rotate(60 14 14)"/><ellipse cx="14" cy="14" rx="12" ry="4.8" transform="rotate(120 14 14)"/></svg><span class="d">Fizyka</span><span class="m">Fizyka</span></a><a href="arkusze.html" style="--k:var(--pomarancz)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h11l5 5v17H6zM17 3v5h5M10 13h8M10 17h8M10 21h5"/></svg><span class="d">Arkusze</span><span class="m">Arkusze</span></a><a href="index.html#korepetytorzy" style="--k:var(--morski)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="9" r="4"/><path d="M3 24c0-6 3-8.500 7-8.500s7 2.500 7 8.500M18 5.300a4 4 0 0 1 0 7.400M20 15.800c3 .8 5 3.200 5 8.200"/></svg><span class="d">Korepetytorzy</span><span class="m">O nas</span></a><a href="kalkulator.html" style="--k:var(--mieta)"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="18" height="22" rx="3"/><path d="M9 8h10v3H9zM9.500 16h.01M14 16h.01M18.500 16h.01M9.500 20.500h.01M14 20.500h.01M18.500 20.500h.01"/></svg><span class="d">Kalkulator</span><span class="m">Kalkulator</span></a></nav>
+
+<main id="tresc"><section class="pas wstep"><div class="srodek jeden"><div><h1>Umów lekcję online</h1><p style="margin-bottom:0">Wybierz przedmiot, dzień i godzinę. Lekcja trwa 60 minut.</p></div></div></section>
+<section class="pas" style="padding-top:0"><div class="srodek zapisy" id="zapisy"><div><div class="wybor" id="wybor"></div><div id="cal" hidden></div>
+<div class="kal"><header><button type="button" id="wstecz" aria-label="Poprzedni miesiąc">‹</button><h3 id="mies" aria-live="polite"></h3><button type="button" id="dalej" aria-label="Następny miesiąc">›</button></header><div class="siatka" id="siatka"></div><p id="dzien-opis" style="margin-top:20px;font-weight:600" aria-live="polite"></p><div class="godziny" id="godziny"></div></div></div>
+<div style="display:grid;gap:22px"><form id="formularz"><h3 style="font-size:30px">Twoje dane</h3><p id="podsumowanie" style="font-weight:600" aria-live="polite"></p>
+<label for="f-imie">Imię<input id="f-imie" name="imie" autocomplete="given-name" required></label><label for="f-email">E-mail<input id="f-email" name="email" type="email" autocomplete="email" required></label><label for="f-temat">Nad czym chcesz popracować?<textarea id="f-temat" name="temat" placeholder="Na przykład: zadania z parametrem"></textarea></label>
+<button class="btn" id="wyslij">Zarezerwuj lekcję</button><p class="maly">Nie masz 18 lat? Umów lekcję razem z rodzicem lub opiekunem.</p></form>
+<div class="wynik" id="sukces" tabindex="-1" role="status" hidden><h3>Lekcja zarezerwowana</h3><p id="sukces-opis"></p><div class="rzad"><a class="btn" id="ics" download="lekcja.ics">Dodaj do kalendarza</a><button class="btn pusty" id="nastepna" type="button">Umów kolejną</button></div></div>
+<p class="demo">Wersja testowa: rezerwacje zapisują się tylko w tej przeglądarce i nikt ich jeszcze nie dostaje.</p>
+<div id="moje-box" hidden><h3>Twoje lekcje</h3><ul class="lista" id="moje" style="margin-top:12px"></ul></div></div></div></section></main>
+<footer class="pas"><div class="srodek">
+<div style="display:grid;gap:18px"><a class="marka" href="index.html"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="4" fill="#0b8a6f"/><path d="M12 9h28v10h-4c-1-3-2-4-5-4H22l10 11-11 11h11c3 0 4-1 5-5h4l-1 11H12v-4l12-13L12 13z" fill="#14211e"/></svg><span>Punkt po punkcie</span></a><p>Korepetycje online i arkusze do matury rozszerzonej z matematyki i fizyki.</p><p><a data-mail href="#">e-mail</a></p></div>
+<nav aria-label="Menu w stopce"><a href="matematyka.html">Matematyka</a><a href="fizyka.html">Fizyka</a><a href="arkusze.html">Arkusze</a></nav>
+<nav aria-label="Menu w stopce, dalej"><a href="index.html#korepetytorzy">Korepetytorzy</a><a href="zapisy.html">Zapisy na zajęcia</a><a href="index.html#zadanie">Zadanie dnia</a><a href="kalkulator.html">Kalkulator wyniku</a></nav>
+</div></footer>
+<script src="js/dane.js"></script><script src="js/wspolne.js"></script><script src="js/zapisy.js"></script>
+</body>
+</html>
